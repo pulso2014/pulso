@@ -12,7 +12,7 @@
 
   // === CONFIGURACIÓN ===
   var SUPABASE_URL = "https://ufrazwtbgctmekchuztj.supabase.co";
-  var SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+  var SUPABASE_KEY = "sb_publishable_05_vPOPUyynOF723cDIGMQ_QdRsbtPD";
   var MODO = "supabase";
 
   raiz.PULSO_CONFIG = {
