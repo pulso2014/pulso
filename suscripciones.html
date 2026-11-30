@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suscripciones · Pulso</title>
+<meta name="description" content="Gestiona los canales que sigues en Pulso.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Suscripciones · Pulso">
+<meta property="og:description" content="Gestiona los canales que sigues en Pulso.">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo/pulso.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<div class="envuelto">
+  <div class="dos-columnas">
+    <aside class="col-lateral" id="lateral" aria-label="Navegación secundaria"></aside>
+    <main id="principal">
+      <div class="titulo-seccion" style="margin-top:10px">
+        <h2>Canales que sigues</h2>
+        <span class="etiqueta-chip" id="contador-subs">0</span>
+        <a class="btn chico" href="buscar.html" style="margin-left:auto">Buscar más canales</a>
+      </div>
+      <p class="nota-seccion">Esta lista es todo tu feed. Pulso no te añade canales «populares» ni canales que no has elegido. Puedes exportarla en Ajustes.</p>
+      <div class="cinta">
+        <span><b>Ojo:</b> si dejas esta lista vacía, el inicio también se queda vacío. No hay relleno automático.</span>
+      </div>
+      <div id="lista-subs" class="pila-subs"></div>
+      <div id="sugeridos-bloque" style="margin-top:44px">
+        <div class="titulo-seccion"><h2>Canales del catálogo</h2></div>
+        <p class="nota-seccion">La única razón por la que aparecen aquí es que publican en Pulso. No hay promoción pagada.</p>
+        <div id="lista-sugeridos" class="pila-subs"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script src="js/config.js"></script>
+  <script src="js/pulso.js"></script>
+<script src="js/suscripciones.js"></script>
+</body>
+</html>

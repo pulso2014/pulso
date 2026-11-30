@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu cuenta · Pulso</title>
+<meta name="description" content="Tu cuenta de Pulso: sin contraseña, sin nube, sin analítica.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Pulso · vídeo sin anuncios, sin shorts y sin IA">
+<meta property="og:description" content="Tu cuenta de Pulso: sin contraseña, sin nube, sin analítica.">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo/pulso.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<div class="envuelto">
+  <main class="cuenta-rejilla">
+    <div>
+      <section class="bloque-cuenta">
+        <h2>Tu cuenta</h2>
+        <p class="sub">Solo existe en este navegador. Pulso no tiene servidor de cuentas: no hay contraseña que perder porque no hay contraseña.</p>
+        <div class="identidad">
+          <img class="av-grande" id="av-cuenta" src="medios/avatares/vane.svg" alt="">
+          <div class="datos-id">
+            <b>Vane</b>
+            <span>@vane</span>
+            <div class="paleta" id="paleta"></div>
+          </div>
+          <button class="btn chico" id="cambiar-datos" style="margin-left:auto">Editar</button>
+        </div>
+      </section>
+
+      <section class="bloque-cuenta">
+        <h2>Privacidad, en corto</h2>
+        <p class="sub">Lo que Pulso guarda de ti y dónde.</p>
+        <div class="dato-duro"><span>Suscripciones</span><b id="d-subs">0</b></div>
+        <div class="dato-duro"><span>Vídeos vistos</span><b id="d-vistos">0</b></div>
+        <div class="dato-duro"><span>Me gusta</span><b id="d-likes">0</b></div>
+        <div class="dato-duro"><span>Búsquedas guardadas</span><b id="d-busq">0</b></div>
+        <div class="dato-duro"><span>Cookies de terceros</span><b>ninguna</b></div>
+        <div class="dato-duro"><span>Analítica</span><b>no instalada</b></div>
+        <div class="dato-duro"><span>Datos enviados a un servidor</span><b>0 KB</b></div>
+        <div class="aviso" style="margin-top:18px"><div>Todos esos números viven en <code>localStorage</code>, en tu navegador. Si abres Pulso en otro navegador, estarás empezando de cero: no hay sincronización porque no hay cuenta en la nube.</div></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn chico" id="exportar">Exportar mis datos</button>
+          <button class="btn chico peligro" id="borrar">Borrar todo</button>
+        </div>
+      </section>
+
+      <section class="bloque-cuenta">
+        <h2>Cómo se comporta tu inicio</h2>
+        <p class="sub">Tres interruptores y ya está. No hay más.</p>
+        <div class="interruptor">
+          <div class="texto"><b>Feed solo con tus suscripciones</b><span>Si lo activas, al entrar solo verás a quien sigues. Viene apagado.</span></div>
+          <button class="sw" role="switch" id="sw-subs" aria-checked="false" aria-label="Feed solo con suscripciones"></button>
+        </div>
+        <div class="interruptor">
+          <div class="texto"><b>Reproducir el siguiente automáticamente</b><span>Apagado: al terminar un vídeo, se queda quieto.</span></div>
+          <button class="sw" role="switch" id="sw-auto" aria-checked="false" aria-label="Autoplay"></button>
+        </div>
+        <div class="interruptor">
+          <div class="texto"><b>Reducir movimiento</b><span>Quita animaciones y transiciones.</span></div>
+          <button class="sw" role="switch" id="sw-mov" aria-checked="false" aria-label="Reducir movimiento"></button>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="bloque-cuenta">
+        <h2 style="font-size:15px">Tu canal</h2>
+        <p class="sub" style="margin-bottom:14px">Puedes publicar desde el Estudio. Una miniatura, un título, cero pruebas A/B.</p>
+        <div class="dato-duro"><span>Vídeos publicados</span><b id="d-mios">0</b></div>
+        <div class="dato-duro"><span>Borradores</span><b id="d-borradores">0</b></div>
+        <div class="dato-duro"><span>Visibilidad</span><b>público</b></div>
+        <a class="btn primario" href="estudio.html" style="width:100%;margin-top:16px">Ir al Estudio</a>
+      </div>
+      <div class="bloque-cuenta">
+        <h2 style="font-size:15px">Atajos de teclado</h2>
+        <div class="dato-duro"><span>Buscar</span><b>/</b></div>
+        <div class="dato-duro"><span>Play / pausa</span><b>k</b></div>
+        <div class="dato-duro"><span>Silenciar</span><b>m</b></div>
+        <div class="dato-duro"><span>±10 segundos</span><b>j / l</b></div>
+        <div class="dato-duro"><span>Pantalla completa</span><b>f</b></div>
+      </div>
+      <div class="bloque-cuenta">
+        <h2 style="font-size:15px">Sobre este proyecto</h2>
+        <p class="sub" style="margin-bottom:10px">Código abierto, sin dependencias, pensado para correr en Neocities con un catálogo estático.</p>
+        <a class="btn chico" href="docs/como-funciona.html" style="width:100%">Cómo funciona Pulso</a>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script src="js/config.js"></script>
+  <script src="js/pulso.js"></script>
+<script src="js/cuenta.js"></script>
+</body>
+</html>

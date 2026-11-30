@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas de la casa · Pulso</title>
+<meta name="description" content="Las normas de Pulso, en corto y sin letra pequeña.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" href="../medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo/pulso.css">
+<style>
+.doc-cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:34px 0 90px;align-items:start}
+.doc-menu{position:sticky;top:calc(var(--cabecera) + 24px)}
+.doc-menu .rotulo{margin-bottom:10px}
+.doc-menu a{display:block;padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--txt2);font-weight:600}
+.doc-menu a:hover{background:var(--sup2);color:var(--txt)}
+.doc-menu a[aria-current="page"]{background:var(--sup3);color:var(--txt)}
+.doc-main{max-width:74ch}
+.doc-main h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin-bottom:12px}
+.doc-main .entradilla{font-size:17px;color:var(--txt2);line-height:1.6;margin-bottom:30px}
+.doc-main h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.025em;padding-top:14px;border-top:1px solid var(--line)}
+.doc-main h2:first-of-type{border:0;padding-top:0}
+.doc-main h3{font-size:16px;margin:24px 0 8px}
+.doc-main p,.doc-main li{color:var(--txt2);font-size:14.5px;line-height:1.72}
+.doc-main li{margin-bottom:7px}
+.doc-main strong{color:var(--txt)}
+.doc-main code{font:600 12.5px/1.5 var(--mono);background:var(--sup2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--txt)}
+.doc-main pre{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:16px 0}
+.doc-main pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.7;color:var(--txt2);display:block;white-space:pre}
+.doc-main table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0}
+.doc-main th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);padding:0 10px 9px;border-bottom:1px solid var(--line)}
+.doc-main td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.doc-main td:first-child{color:var(--txt);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.doc-main .caja{background:var(--sup);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.doc-main .caja.lima{border-color:color-mix(in srgb,var(--lima) 32%,transparent);background:color-mix(in srgb,var(--lima) 6%,var(--sup))}
+.doc-main .caja p:last-child{margin-bottom:0}
+.doc-main .caja .t{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lima);margin-bottom:6px}
+@media(max-width:880px){.doc-cuerpo{grid-template-columns:1fr;gap:18px}.doc-menu{position:static;display:flex;gap:6px;overflow-x:auto}.doc-menu a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+<div class="envuelto">
+  <div class="doc-cuerpo">
+    <nav class="doc-menu" aria-label="Documentación">
+      <div class="rotulo rotulo-seccion">Documentación</div>
+      <a href="como-funciona.html">Cómo funciona</a>
+      <a href="reglas.html" aria-current="page">Reglas de la casa</a>
+      <a href="hostear-en-neocities.html">Hostear en Neocities</a>
+      <a href="base-de-datos.html">Base de datos</a>
+      <a href="api.html">API propia</a>
+      <a href="../index.html" style="color:var(--txt3)">← Volver a Pulso</a>
+    </nav>
+    <main class="doc-main">
+
+<h1>Reglas de la casa</h1>
+<p class="entradilla">Pocas y escritas en lenguaje normal. Si algo no está aquí, no hay una regla oculta esperando a que la incumplas.</p>
+
+<h2>Para quien mira</h2>
+<ul>
+<li>No hay anuncios. Nunca vas a ver una pausa publicitaria, ni un banner, ni un «patrocinado».</li>
+<li>No hay vídeos verticales de menos de un minuto. No existen en el catálogo.</li>
+<li>No hay reproducción automática de un vídeo que no hayas elegido.</li>
+<li>No hay contadores de rachas, ni notificaciones para que vuelvas, ni «te has perdido X».</li>
+<li>Puedes decir «no me interesa» y el vídeo desaparece de tu feed. Solo del tuyo.</li>
+<li>Todo lo que Pulso guarda de ti está en tu navegador y lo puedes descargar o borrar cuando quieras.</li>
+</ul>
+
+<h2>Para quien publica</h2>
+<ul>
+<li>Un vídeo, una portada, un título. La base de datos no admite otra cosa.</li>
+<li>Nada de texto generado por IA en título, descripción o comentarios. No hay un detector: hay una norma y un botón para denunciar.</li>
+<li>Nada de enlaces de afiliado sin marcarlos. Si hay una colaboración pagada, se dice en el primer minuto y en la descripción.</li>
+<li>No se permiten clips de menos de 60 segundos, ni recopilaciones de contenido ajeno sin transformación.</li>
+<li>Los comentarios se pueden cerrar por vídeo. No hay moderación automática: si alguien molesta, lo ocultas tú.</li>
+</ul>
+
+<h2>Para quien programa</h2>
+<ul>
+<li>Cero dependencias externas. Si algo necesita una librería, se escribe.</li>
+<li>Cero CDN. Todo se sirve desde el mismo dominio.</li>
+<li>Nada de balizas de analítica. Si quieres saber si la gente usa algo, pregunta.</li>
+<li>El código se lee de arriba abajo: sin bundler, sin transpilador, sin minificar.</li>
+</ul>
+
+<div class="caja lima"><div class="t">La regla que resume todas</div><p>Si una función existe para que alguien se quede más tiempo del que quería, no entra. Da igual cómo se llame.</p></div>
+
+<h2>Lo que no se puede prometer</h2>
+<p>Pulso no puede garantizar que el contenido sea bueno, ni que la gente se porte bien, ni que un proyecto pequeño aguante el tráfico de uno grande. Lo que sí puede hacer es no poner trampas. Eso es todo lo que hay aquí.</p>
+
+    </main>
+  </div>
+</div>
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script>window.PULSO_PREFIJO = "../";</script>
+<script src="../js/pulso.js"></script>
+<script>PULSO.pintarCabecera("");PULSO.pintarPie();PULSO.aplicarAjustes();</script>
+</body>
+</html>

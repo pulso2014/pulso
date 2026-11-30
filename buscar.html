@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar · Pulso</title>
+<meta name="description" content="Búsqueda en Pulso: por texto, tema, duración y canal. Sin resultados patrocinados.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Buscar · Pulso">
+<meta property="og:description" content="Búsqueda en Pulso: por texto, tema, duración y canal. Sin resultados patrocinados.">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo/pulso.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<div class="envuelto">
+  <div class="dos-columnas">
+    <aside class="col-lateral" id="lateral" aria-label="Navegación secundaria"></aside>
+    <main id="principal">
+      <div class="barra-resultados">
+        <h1 id="titulo-resultados">Buscar</h1>
+        <div id="resumen" class="resultado-nota" style="margin:0"></div>
+      </div>
+      <div class="filtros" id="panel-filtros">
+        <div class="bloque">
+          <div class="titulo-f">Tema</div>
+          <div class="chips" id="chips-categorias"></div>
+        </div>
+        <div class="bloque">
+          <div class="titulo-f">Duración</div>
+          <div class="chips" id="chips-duracion">
+            <button class="chip" data-dur="" aria-pressed="true">Cualquiera</button>
+            <button class="chip" data-dur="corto" aria-pressed="false">Menos de 4 min</button>
+            <button class="chip" data-dur="medio" aria-pressed="false">4 a 20 min</button>
+            <button class="chip" data-dur="largo" aria-pressed="false">Más de 20 min</button>
+          </div>
+        </div>
+        <div class="bloque">
+          <div class="titulo-f">Orden</div>
+          <div class="chips" id="chips-orden">
+            <button class="chip" data-ord="recientes" aria-pressed="true">Más reciente</button>
+            <button class="chip" data-ord="antiguos" aria-pressed="false">Más antiguo</button>
+            <button class="chip" data-ord="cortos" aria-pressed="false">Duración ↑</button>
+            <button class="chip" data-ord="largos" aria-pressed="false">Duración ↓</button>
+            <button class="chip" data-ord="alfabetico" aria-pressed="false">A–Z</button>
+            <button class="chip" data-ord="menos-vistos" aria-pressed="false">Menos vistas</button>
+          </div>
+        </div>
+        <div class="bloque" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="chip" data-extra="suscripciones" aria-pressed="false">Solo canales que sigo</button>
+          <button class="chip" data-extra="no-vistos" aria-pressed="false">Solo lo que no he visto</button>
+          <button class="btn chico fantasma" id="limpiar" style="margin-left:auto">Limpiar filtros</button>
+        </div>
+      </div>
+      <div id="lista-resultados" class="pila" style="padding-bottom:60px"></div>
+      <div id="sugerencias-busqueda" style="padding-bottom:70px"></div>
+    </main>
+  </div>
+</div>
+
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script src="js/config.js"></script>
+  <script src="js/pulso.js"></script>
+<script src="js/buscar.js"></script>
+</body>
+</html>

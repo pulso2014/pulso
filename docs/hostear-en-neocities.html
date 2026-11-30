@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostear en Neocities · Pulso</title>
+<meta name="description" content="Guía paso a paso para subir Pulso a Neocities, con los límites reales del plan gratuito.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" href="../medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo/pulso.css">
+<style>
+.doc-cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:34px 0 90px;align-items:start}
+.doc-menu{position:sticky;top:calc(var(--cabecera) + 24px)}
+.doc-menu .rotulo{margin-bottom:10px}
+.doc-menu a{display:block;padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--txt2);font-weight:600}
+.doc-menu a:hover{background:var(--sup2);color:var(--txt)}
+.doc-menu a[aria-current="page"]{background:var(--sup3);color:var(--txt)}
+.doc-main{max-width:74ch}
+.doc-main h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin-bottom:12px}
+.doc-main .entradilla{font-size:17px;color:var(--txt2);line-height:1.6;margin-bottom:30px}
+.doc-main h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.025em;padding-top:14px;border-top:1px solid var(--line)}
+.doc-main h2:first-of-type{border:0;padding-top:0}
+.doc-main h3{font-size:16px;margin:24px 0 8px}
+.doc-main p,.doc-main li{color:var(--txt2);font-size:14.5px;line-height:1.72}
+.doc-main li{margin-bottom:7px}
+.doc-main strong{color:var(--txt)}
+.doc-main code{font:600 12.5px/1.5 var(--mono);background:var(--sup2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--txt)}
+.doc-main pre{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:16px 0}
+.doc-main pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.7;color:var(--txt2);display:block;white-space:pre}
+.doc-main table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0}
+.doc-main th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);padding:0 10px 9px;border-bottom:1px solid var(--line)}
+.doc-main td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.doc-main td:first-child{color:var(--txt);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.doc-main .caja{background:var(--sup);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.doc-main .caja.lima{border-color:color-mix(in srgb,var(--lima) 32%,transparent);background:color-mix(in srgb,var(--lima) 6%,var(--sup))}
+.doc-main .caja p:last-child{margin-bottom:0}
+.doc-main .caja .t{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lima);margin-bottom:6px}
+@media(max-width:880px){.doc-cuerpo{grid-template-columns:1fr;gap:18px}.doc-menu{position:static;display:flex;gap:6px;overflow-x:auto}.doc-menu a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+<div class="envuelto">
+  <div class="doc-cuerpo">
+    <nav class="doc-menu" aria-label="Documentación">
+      <div class="rotulo rotulo-seccion">Documentación</div>
+      <a href="como-funciona.html">Cómo funciona</a>
+      <a href="reglas.html">Reglas de la casa</a>
+      <a href="hostear-en-neocities.html" aria-current="page">Hostear en Neocities</a>
+      <a href="base-de-datos.html">Base de datos</a>
+      <a href="api.html">API propia</a>
+      <a href="../index.html" style="color:var(--txt3)">← Volver a Pulso</a>
+    </nav>
+    <main class="doc-main">
+
+<h1>Hostear Pulso en Neocities</h1>
+<p class="entradilla">Neocities es hosting estático: sirve archivos y no ejecuta código del servidor. Eso encaja perfecto con Pulso, porque Pulso es HTML, CSS y JavaScript. Lo único que hay que resolver aparte son los vídeos y, si quieres cuentas de verdad, la base de datos.</p>
+
+<h2>Los límites que importan</h2>
+<table>
+<tr><th>Plan gratuito</th><th>Cifra</th></tr>
+<tr><td>Espacio</td><td>1 GB</td></tr>
+<tr><td>Ancho de banda</td><td>200 GB al mes</td></tr>
+<tr><td>Subida por web</td><td>hasta 50 archivos a la vez, 5 MB por archivo</td></tr>
+<tr><td>Subida por CLI</td><td>sin ese límite de 5 MB por archivo</td></tr>
+<tr><td>Backend</td><td>ninguno: no hay PHP, Node ni cron</td></tr>
+</table>
+<div class="caja"><div class="t">Consecuencia directa</div><p>El sitio entra de sobra en 1 GB: todo el ZIP pesa menos de 1 MB sin vídeos. Los vídeos, no. Un solo vídeo de 20 minutos en 1080p ya pasa de 200 MB, así que <strong>los archivos de vídeo van a un almacén externo</strong> y en Pulso solo se guarda su URL.</p></div>
+
+<h2>Antes de subir</h2>
+<ul>
+<li>Crea la cuenta en <code>neocities.org</code> y elige un nombre de sitio (será <code>tunombre.neocities.org</code>).</li>
+<li>Si tienes un dominio propio, se configura en <em>Settings → Custom domain</em> añadiendo un registro CNAME en tu DNS. El certificado TLS lo pone Neocities.</li>
+<li>Comprueba que la estructura del ZIP está bien: <code>index.html</code> en la raíz del sitio, no dentro de una carpeta.</li>
+</ul>
+
+<h2>Opción A · arrastrar y soltar</h2>
+<ol>
+<li>Entra en el panel de tu sitio y abre la pestaña <em>Files</em>.</li>
+<li>Arrastra todo el contenido del ZIP <strong>menos</strong> la carpeta <code>medios/videos</code> (que irá vacía o no irá).</li>
+<li>Si tienes más de 50 archivos, sube primero las carpetas grandes (<code>medios/portadas</code>, <code>medios/avatares</code>) y luego el resto.</li>
+<li>Abre <code>https://tunombre.neocities.org</code> y comprueba que carga el inicio.</li>
+</ol>
+
+<h2>Opción B · línea de comandos (recomendada)</h2>
+<p>Es más rápida, no tiene el tope de 5 MB y se puede repetir cada vez que cambies algo.</p>
+<pre><code>npm install -g neocities
+neocities login
+cd pulso
+neocities upload index.html
+neocities upload js estilo datos medios docs</code></pre>
+<p>El comando acepta archivos y carpetas sueltas, y crea la estructura de carpetas tal cual. Para subir todo de golpe, se puede lanzar una vez por carpeta como arriba.</p>
+
+<h2>El archivo que no debes perder</h2>
+<p>Neocities guarda un archivo por carpeta llamado <code>index.html</code> para listar el contenido. Pulso ya tiene el suyo en la raíz. No borres esa carpeta: si la eliminas, el sitio entero se va con ella.</p>
+
+<h2>Vídeos: dónde ponerlos</h2>
+<p>Neocities sirve archivos estáticos, pero no está pensado para streaming de vídeo: no hay CDN, no hay transcodificación y el ancho de banda es de 200 GB. Tres opciones realistas:</p>
+<table>
+<tr><th>Opción</th><th>Coste</th><th>Cuándo usarla</th></tr>
+<tr><td>Cloudflare R2</td><td>desde 0 €/mes (10 GB gratis) + egreso sin coste</td><td>La más sensata para empezar: el egreso no se cobra.</td></tr>
+<tr><td>Bunny.net</td><td>desde 1 $/mes mínimo</td><td>Cuando ya hay tráfico y quieres CDN con streaming propio.</td></tr>
+<tr><td>Archive.org</td><td>gratis</td><td>Para contenido de dominio público o archivo permanente. No para uso comercial.</td></tr>
+</table>
+<p>En cualquiera de las tres, el flujo es el mismo: subes el <code>.mp4</code>, copias la URL pública y la pegas en el campo <code>url</code> del registro del vídeo. En la maqueta local, el reproductor busca el archivo en <code>medios/videos/&lt;id&gt;.mp4</code>.</p>
+
+<h2>Cuentas y datos, si los quieres de verdad</h2>
+<p>Sin servidor no hay registro de usuarios ni contraseñas. Para tener eso hay que añadir un servicio externo. La combinación que encaja con un sitio estático:</p>
+<ul>
+<li><strong>Supabase</strong> (Postgres + auth + API REST generada). Plan gratuito de sobra para empezar.</li>
+<li>El cliente se conecta con la <em>anon key</em>, que es pública por diseño; la seguridad la pone RLS en la base de datos.</li>
+<li>El esquema completo está en esta descarga, en <code>bdd/esquema.sql</code>, y se pega en el SQL Editor de Supabase.</li>
+</ul>
+<div class="caja"><div class="t">Lo que nunca debe ir en el navegador</div><p>La <code>service_role key</code> de Supabase. Esa llave se salta RLS. Si la pegas en el JavaScript, cualquiera puede borrar tu base de datos. Para tareas administrativas se usa una función de servidor o el panel de Supabase.</p></div>
+
+<h2>Checklist de publicación</h2>
+<ul>
+<li>La raíz tiene <code>index.html</code>, <code>ver.html</code>, <code>buscar.html</code>, <code>canal.html</code>, <code>estudio.html</code>, <code>cuenta.html</code>.</li>
+<li>Existen las carpetas <code>js/</code>, <code>estilo/</code>, <code>datos/</code>, <code>medios/</code>, <code>docs/</code>.</li>
+<li><code>datos/datos.js</code> está actualizado (respaldo para abrir sin servidor y para que la búsqueda funcione rápido).</li>
+<li>Ninguna ruta apunta a <code>file://</code> ni a un <code>localhost</code>.</li>
+<li>La consola del navegador no muestra errores 404 al cargar el inicio.</li>
+<li>Probado en móvil: la cabecera, el feed, el reproductor y el Estudio.</li>
+</ul>
+
+    </main>
+  </div>
+</div>
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script>window.PULSO_PREFIJO = "../";</script>
+<script src="../js/pulso.js"></script>
+<script>PULSO.pintarCabecera("");PULSO.pintarPie();PULSO.aplicarAjustes();</script>
+</body>
+</html>

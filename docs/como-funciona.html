@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona · Pulso</title>
+<meta name="description" content="Qué es Pulso, qué se ha quitado a propósito y cómo está montado por dentro.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" href="../medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo/pulso.css">
+<style>
+.doc-cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:34px 0 90px;align-items:start}
+.doc-menu{position:sticky;top:calc(var(--cabecera) + 24px)}
+.doc-menu .rotulo{margin-bottom:10px}
+.doc-menu a{display:block;padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--txt2);font-weight:600}
+.doc-menu a:hover{background:var(--sup2);color:var(--txt)}
+.doc-menu a[aria-current="page"]{background:var(--sup3);color:var(--txt)}
+.doc-main{max-width:74ch}
+.doc-main h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin-bottom:12px}
+.doc-main .entradilla{font-size:17px;color:var(--txt2);line-height:1.6;margin-bottom:30px}
+.doc-main h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.025em;padding-top:14px;border-top:1px solid var(--line)}
+.doc-main h2:first-of-type{border:0;padding-top:0}
+.doc-main h3{font-size:16px;margin:24px 0 8px}
+.doc-main p,.doc-main li{color:var(--txt2);font-size:14.5px;line-height:1.72}
+.doc-main li{margin-bottom:7px}
+.doc-main strong{color:var(--txt)}
+.doc-main code{font:600 12.5px/1.5 var(--mono);background:var(--sup2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--txt)}
+.doc-main pre{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:16px 0}
+.doc-main pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.7;color:var(--txt2);display:block;white-space:pre}
+.doc-main table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0}
+.doc-main th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);padding:0 10px 9px;border-bottom:1px solid var(--line)}
+.doc-main td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.doc-main td:first-child{color:var(--txt);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.doc-main .caja{background:var(--sup);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.doc-main .caja.lima{border-color:color-mix(in srgb,var(--lima) 32%,transparent);background:color-mix(in srgb,var(--lima) 6%,var(--sup))}
+.doc-main .caja p:last-child{margin-bottom:0}
+.doc-main .caja .t{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lima);margin-bottom:6px}
+@media(max-width:880px){.doc-cuerpo{grid-template-columns:1fr;gap:18px}.doc-menu{position:static;display:flex;gap:6px;overflow-x:auto}.doc-menu a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+<div class="envuelto">
+  <div class="doc-cuerpo">
+    <nav class="doc-menu" aria-label="Documentación">
+      <div class="rotulo rotulo-seccion">Documentación</div>
+      <a href="como-funciona.html" aria-current="page">Cómo funciona</a>
+      <a href="reglas.html">Reglas de la casa</a>
+      <a href="hostear-en-neocities.html">Hostear en Neocities</a>
+      <a href="base-de-datos.html">Base de datos</a>
+      <a href="api.html">API propia</a>
+      <a href="../index.html" style="color:var(--txt3)">← Volver a Pulso</a>
+    </nav>
+    <main class="doc-main">
+
+<h1>Cómo funciona Pulso</h1>
+<p class="entradilla">Pulso es una plataforma de vídeo pensada para gente que está harta de que le griten. No es una copia de YouTube con otra piel: hay decisiones de producto que cambian lo que se puede hacer y lo que no se puede hacer, y casi todas son restricciones.</p>
+
+<h2>La tesis</h2>
+<p>El vídeo en internet se rompió cuando la métrica que mandaba pasó a ser el tiempo de permanencia en la aplicación. Ese número solo sube con tres cosas: anuncios que interrumpen, clips infinitos y un recomendador que decide por ti. Pulso quita las tres de raíz, no con un interruptor que se pueda volver a encender.</p>
+<div class="caja lima"><div class="t">En una frase</div><p>Pulso es lo que pasa cuando el feed es una lista de suscripciones en orden cronológico y el reproductor no tiene nada que vender.</p></div>
+
+<h2>Lo que no existe, y por qué no se puede activar</h2>
+<table>
+<tr><th>Elemento</th><th>Qué lo impide</th></tr>
+<tr><td>Anuncios</td><td>No hay reproductor publicitario ni inventario. El cliente pide un archivo y lo reproduce; no hay hueco donde insertar un preroll.</td></tr>
+<tr><td>Shorts</td><td>La tabla <code>videos</code> tiene un <code>CHECK (duracion >= 60)</code>. Un clip de 20 segundos no entra en la base de datos, así que no hay pestaña que mostrar.</td></tr>
+<tr><td>Miniaturas múltiples</td><td>La columna es <code>miniatura text</code>, una sola. No hay tabla de variantes ni pruebas A/B: la interfaz de subida tiene un botón y sustituye la imagen.</td></tr>
+<tr><td>Títulos alternativos</td><td>Una columna <code>titulo</code>. No existe el concepto de «gancho» separado del título.</td></tr>
+<tr><td>IA generativa</td><td>Ninguna llamada a un modelo en todo el código. Las descripciones las escribe quien publica; si están vacías, se ven vacías.</td></tr>
+<tr><td>Recomendador</td><td>El estado del feed es <code>{categoría, duración, texto, orden}</code>. No hay vector de usuario ni nada parecido: no hay dónde guardarlo.</td></tr>
+<tr><td>Autoplay</td><td>Desactivado por defecto y, cuando se activa, solo salta al siguiente vídeo de la misma lista que ya estabas viendo.</td></tr>
+</table>
+
+<h2>Lo que sí hay</h2>
+<ul>
+<li><strong>Barra de búsqueda</strong> con sugerencias inmediatas, búsqueda por título, descripción, canal y etiquetas, y filtros de tema, duración, orden y «solo lo que no he visto».</li>
+<li><strong>Feed conmutable</strong>: todo el catálogo, solo tus suscripciones o lo nuevo de la semana. La opción «solo suscripciones» se puede dejar fija en Ajustes, pero viene apagada.</li>
+<li><strong>Estudio de creador</strong> con panel de cifras, gestión de contenido, subida, comentarios y ajustes del canal.</li>
+<li><strong>Biblioteca local</strong>: guardados, me gusta, historial y «a medias», todo en tu navegador y exportable en un JSON.</li>
+</ul>
+
+<h2>Arquitectura</h2>
+<p>Dos piezas y nada más:</p>
+<pre><code>Navegador
+ ├── HTML + CSS + JS sin dependencias  (lo que hay en este ZIP)
+ └── datos/*.json  ── o ──  Supabase (Postgres + PostgREST)  [opcional]</code></pre>
+<p>El cliente (<code>js/pulso.js</code>) expone un catálogo cargado en memoria y unas cuantas funciones de pintado. Si no hay configuración de Supabase, lee los JSON estáticos. Si la hay, cambia el origen de datos y añade escritura. La interfaz es la misma en los dos casos, porque ambas rutas devuelven la misma forma de objeto.</p>
+
+<h2>El feed, paso a paso</h2>
+<ol>
+<li>Se parte del catálogo completo (o de las suscripciones, si está activo el filtro).</li>
+<li>Se quitan los vídeos que has marcado como «no me interesa» y los que no están públicos.</li>
+<li>Se aplican los filtros: tema, duración, texto y «sin repetidos».</li>
+<li>Se ordena con un criterio que has elegido tú: fecha, duración, menos vistas o alfabético.</li>
+<li>Se pinta. No hay paso 6. No hay «relleno» con vídeos parecidos cuando la lista se queda corta.</li>
+</ol>
+<div class="caja"><div class="t">Por qué el orden por defecto es cronológico</div><p>Porque cualquier otro orden por defecto es una opinión sobre lo que deberías ver. Si quieres otra, la eliges: está en el desplegable de la derecha del inicio y en Ajustes.</p></div>
+
+<h2>Qué se guarda y dónde</h2>
+<p>Las suscripciones, el historial, los guardados, los me gusta y los ajustes viven en <code>localStorage</code> bajo el prefijo <code>pulso:</code>. No salen del navegador. Puedes exportarlos en JSON desde Ajustes o desde Tu cuenta, y borrarlos con un botón que borra de verdad. No hay servidor que tenga una copia.</p>
+<p>En un despliegue con Supabase, esas mismas tablas existen en Postgres con RLS por usuario, y la app usa la sesión para leer solo las filas de su dueño. El código de esa variante está en <code>js/nube.js</code> y las tablas en <code>bdd/esquema.sql</code>.</p>
+
+    </main>
+  </div>
+</div>
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script>window.PULSO_PREFIJO = "../";</script>
+<script src="../js/pulso.js"></script>
+<script>PULSO.pintarCabecera("");PULSO.pintarPie();PULSO.aplicarAjustes();</script>
+</body>
+</html>

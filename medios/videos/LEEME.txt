@@ -1,0 +1,4 @@
+Aquí van los .mp4 de la demo.
+El reproductor busca medios/videos/<id-del-video>.mp4 (por ejemplo mesa-de-pino.mp4).
+Los vídeos de verdad NO van a Neocities: van a Cloudflare R2, Bunny o Archive.org,
+y en la base de datos se guarda solo su URL. Ver docs/hostear-en-neocities.html

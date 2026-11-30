@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca · Pulso</title>
+<meta name="description" content="Tus vídeos guardados y tus me gusta en Pulso.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Biblioteca · Pulso">
+<meta property="og:description" content="Tus vídeos guardados y tus me gusta en Pulso.">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo/pulso.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<div class="envuelto">
+  <div class="dos-columnas">
+    <aside class="col-lateral" id="lateral" aria-label="Navegación secundaria"></aside>
+    <main id="principal">
+      <div class="titulo-seccion" style="margin-top:10px">
+        <h2>Tu biblioteca</h2>
+      </div>
+      <p class="nota-seccion">Lo que has guardado y lo que te ha gustado. Dos listas distintas, dos botones distintos.</p>
+      <div class="pestanas" role="tablist">
+        <button class="pest" data-tab="guardados" aria-selected="true">Guardados</button>
+        <button class="pest" data-tab="megusta" aria-selected="false">Me gusta</button>
+        <button class="pest" data-tab="progreso" aria-selected="false">A medias</button>
+      </div>
+      <div id="lista-biblioteca" class="rejilla" style="padding-bottom:60px"></div>
+    </main>
+  </div>
+</div>
+
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script src="js/config.js"></script>
+  <script src="js/pulso.js"></script>
+<script src="js/biblioteca.js"></script>
+</body>
+</html>

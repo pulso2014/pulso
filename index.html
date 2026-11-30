@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso · vídeo sin anuncios, sin shorts y sin IA</title>
+<meta name="description" content="Pulso es una plataforma de vídeo para gente: cero anuncios, cero shorts, cero IA y sin recomendaciones automáticas. El feed lo eliges tú.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Pulso · vídeo sin anuncios, sin shorts y sin IA">
+<meta property="og:description" content="Pulso es una plataforma de vídeo para gente: cero anuncios, cero shorts, cero IA y sin recomendaciones automáticas. El feed lo eliges tú.">
+<meta property="og:type" content="website">
+<link rel="icon" href="medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo/pulso.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<div class="envuelto">
+  <div class="dos-columnas">
+    <aside class="col-lateral" id="lateral" aria-label="Navegación secundaria"></aside>
+    <main id="principal">
+
+      <section class="heroe">
+        <span class="etiqueta"><svg viewBox="0 0 24 24" class="icono" aria-hidden="true"><path d="M2 12h4l2-6 4 14 3-9 2 4h5"/></svg> Sin anuncios · sin shorts · sin IA</span>
+        <h1>Un sitio donde nadie te <em>empuja</em> lo que hay que ver.</h1>
+        <p>Pulso no tiene feed infinito, ni pestaña de vídeos de 30 segundos, ni un sistema que decida por ti. Entras, ves lo nuevo de los canales a los que sigues, y te vas. Eso es todo.</p>
+        <div class="promesas">
+          <span>Cero anuncios</span>
+          <span>Cero vídeos verticales</span>
+          <span>Una portada y un título por vídeo</span>
+          <span>Cero recomendaciones automáticas</span>
+        </div>
+      </section>
+
+      <div class="pestanas" role="tablist" aria-label="Vistas del inicio">
+        <button class="pest" role="tab" data-vista="todo" aria-selected="true">Todo</button>
+        <button class="pest" role="tab" data-vista="tarima" aria-selected="false">Solo mis suscripciones</button>
+        <button class="pest" role="tab" data-vista="nuevo" aria-selected="false">Nuevo esta semana</button>
+        <div class="der">
+          <label for="orden-inicio" style="font-size:12.5px">Ordenar</label>
+          <select class="selector" id="orden-inicio" style="width:auto;padding:7px 34px 7px 11px;font-size:12.5px">
+            <option value="recientes">Más reciente</option>
+            <option value="nuevos-para-mi">Lo que no he visto</option>
+            <option value="cortos">Más corto</option>
+            <option value="largos">Más largo</option>
+            <option value="menos-vistos">Menos vistas</option>
+            <option value="alfabetico">Título A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="aviso-sin-algoritmo">
+        <svg viewBox="0 0 24 24" class="icono" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span><b>Esto no es un algoritmo.</b> Es tu lista, en orden cronológico. Si no te gusta algo, lo quitas y ya está.</span>
+      </div>
+
+      <div id="filtros-inicio" style="margin-bottom:20px"></div>
+      <div id="rejilla-inicio" class="rejilla"></div>
+
+      <section id="tarima" style="padding-bottom:10px">
+        <div class="titulo-seccion">
+          <h2>De tus canales, esta semana</h2>
+          <a class="btn fantasma chico" href="suscripciones.html">Gestionar</a>
+        </div>
+        <p class="nota-seccion">Esto es la «tarima»: lo que han publicado los canales a los que te suscribiste tú. Sin filtro de popularidad, sin mezclar con nadie más.</p>
+        <div id="rejilla-tarima" class="rejilla compacta"></div>
+      </section>
+
+      <section style="padding-bottom:20px">
+        <div class="titulo-seccion"><h2>Por temas, sin orden de «viralidad»</h2></div>
+        <p class="nota-seccion">Cada tema se ordena por fecha y nada más. Puedes elegir tus temas abajo; los marcados aparecen primero al entrar.</p>
+        <div id="temas" class="temas-cuadricula"></div>
+      </section>
+
+      <section class="explicacion">
+        <div class="col">
+          <span class="rotulo">01 · qué no hay</span>
+          <h3>Anuncios: ninguno</h3>
+          <p>Ni preroll, ni banners, ni «patrocinado por». No hay hueco donde meterlos porque no hay reproductor con publicidad ni puja por impresiones.</p>
+          <h3>Shorts: no existen</h3>
+          <p>La base de datos rechaza cualquier vídeo por debajo de 60 segundos. No es una pestaña que puedas cerrar: es una restricción de tabla.</p>
+        </div>
+        <div class="col">
+          <span class="rotulo">02 · qué sí hay</span>
+          <h3>Una portada, un título</h3>
+          <p>Cada vídeo tiene exactamente una miniatura y un título. No se pueden probar cinco versiones para ver cuál engaña más.</p>
+          <h3>El feed lo decides tú</h3>
+          <p>Puedes dejar el inicio en «solo suscripciones» desde Ajustes. Viene desactivado porque una plataforma no debería elegir por ti qué es lo normal.</p>
+        </div>
+        <div class="col">
+          <span class="rotulo">03 · cómo se sostiene</span>
+          <h3>Un archivo, no una mina</h3>
+          <p>Pulso se hostea en Neocities: un sitio estático con un catálogo en JSON y, si crece, una base de datos Postgres. Sin cookies de terceros.</p>
+          <h3>Se puede leer de arriba abajo</h3>
+          <p>Todo el código que ves está en la descarga. Si algo no te gusta, lo cambias y lo vuelves a subir. Es tuyo.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script src="js/config.js"></script>
+  <script src="js/pulso.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

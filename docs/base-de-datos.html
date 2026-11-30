@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base de datos · Pulso</title>
+<meta name="description" content="Esquema completo de Pulso: tablas, restricciones que impiden shorts y pruebas A/B, y las consultas que usa la interfaz.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" href="../medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo/pulso.css">
+<style>
+.doc-cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:34px 0 90px;align-items:start}
+.doc-menu{position:sticky;top:calc(var(--cabecera) + 24px)}
+.doc-menu .rotulo{margin-bottom:10px}
+.doc-menu a{display:block;padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--txt2);font-weight:600}
+.doc-menu a:hover{background:var(--sup2);color:var(--txt)}
+.doc-menu a[aria-current="page"]{background:var(--sup3);color:var(--txt)}
+.doc-main{max-width:74ch}
+.doc-main h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin-bottom:12px}
+.doc-main .entradilla{font-size:17px;color:var(--txt2);line-height:1.6;margin-bottom:30px}
+.doc-main h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.025em;padding-top:14px;border-top:1px solid var(--line)}
+.doc-main h2:first-of-type{border:0;padding-top:0}
+.doc-main h3{font-size:16px;margin:24px 0 8px}
+.doc-main p,.doc-main li{color:var(--txt2);font-size:14.5px;line-height:1.72}
+.doc-main li{margin-bottom:7px}
+.doc-main strong{color:var(--txt)}
+.doc-main code{font:600 12.5px/1.5 var(--mono);background:var(--sup2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--txt)}
+.doc-main pre{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:16px 0}
+.doc-main pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.7;color:var(--txt2);display:block;white-space:pre}
+.doc-main table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0}
+.doc-main th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);padding:0 10px 9px;border-bottom:1px solid var(--line)}
+.doc-main td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.doc-main td:first-child{color:var(--txt);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.doc-main .caja{background:var(--sup);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.doc-main .caja.lima{border-color:color-mix(in srgb,var(--lima) 32%,transparent);background:color-mix(in srgb,var(--lima) 6%,var(--sup))}
+.doc-main .caja p:last-child{margin-bottom:0}
+.doc-main .caja .t{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lima);margin-bottom:6px}
+@media(max-width:880px){.doc-cuerpo{grid-template-columns:1fr;gap:18px}.doc-menu{position:static;display:flex;gap:6px;overflow-x:auto}.doc-menu a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+<div class="envuelto">
+  <div class="doc-cuerpo">
+    <nav class="doc-menu" aria-label="Documentación">
+      <div class="rotulo rotulo-seccion">Documentación</div>
+      <a href="como-funciona.html">Cómo funciona</a>
+      <a href="reglas.html">Reglas de la casa</a>
+      <a href="hostear-en-neocities.html">Hostear en Neocities</a>
+      <a href="base-de-datos.html" aria-current="page">Base de datos</a>
+      <a href="api.html">API propia</a>
+      <a href="../index.html" style="color:var(--txt3)">← Volver a Pulso</a>
+    </nav>
+    <main class="doc-main">
+
+<h1>Base de datos</h1>
+<p class="entradilla">Muchas de las decisiones de producto de Pulso no están en el JavaScript: están en el esquema. Si una columna no existe, no hay forma de activar la función. Eso es lo que hace que «sin shorts» o «sin pruebas A/B» sean verdad y no una promesa.</p>
+
+<h2>Vista general</h2>
+<pre><code>usuarios ─┬─&lt; suscripciones &gt;─ canales
+          ├─&lt; historial &gt;──── videos
+          ├─&lt; me_gusta &gt;───── videos
+          └─&lt; guardados &gt;──── videos
+
+canales ──&lt; videos ──&lt; comentarios &gt;── usuarios
+canales ──&lt; categorias (N:M vía canal_categoria)</code></pre>
+
+<h2>Tabla <code>canales</code></h2>
+<table>
+<tr><th>Columna</th><th>Tipo</th><th>Nota</th></tr>
+<tr><td>id</td><td>uuid</td><td>clave primaria</td></tr>
+<tr><td>handle</td><td>text unique</td><td>lo que va en la URL: <code>?c=taller-norte</code></td></tr>
+<tr><td>nombre</td><td>text</td><td>visible</td></tr>
+<tr><td>bio</td><td>text</td><td>máximo 300 caracteres</td></tr>
+<tr><td>avatar</td><td>text</td><td>una imagen; sin variantes</td></tr>
+<tr><td>banner</td><td>text</td><td>1600×400</td></tr>
+<tr><td>creado_en</td><td>timestamptz</td><td>—</td></tr>
+</table>
+
+<h2>Tabla <code>videos</code> — aquí está la gracia</h2>
+<table>
+<tr><th>Columna</th><th>Tipo</th><th>Restricción</th></tr>
+<tr><td>id</td><td>uuid</td><td>pk</td></tr>
+<tr><td>canal_id</td><td>uuid</td><td>fk → canales</td></tr>
+<tr><td>titulo</td><td>text</td><td><code>CHECK (char_length(titulo) BETWEEN 1 AND 120)</code></td></tr>
+<tr><td>descripcion</td><td>text</td><td>hasta 5000 caracteres, texto plano</td></tr>
+<tr><td>miniatura</td><td>text</td><td><strong>una sola columna: no hay tabla de variantes</strong></td></tr>
+<tr><td>url</td><td>text</td><td>archivo en almacén externo</td></tr>
+<tr><td>duracion</td><td>int</td><td><code>CHECK (duracion BETWEEN 60 AND 14400)</code> ← adiós shorts</td></tr>
+<tr><td>estado</td><td>text</td><td><code>CHECK (estado IN ('borrador','publico','oculto'))</code></td></tr>
+<tr><td>publicado_en</td><td>timestamptz</td><td>—</td></tr>
+<tr><td>categoria_id</td><td>smallint</td><td>fk → categorias</td></tr>
+<tr><td>comentarios_abiertos</td><td>bool</td><td>por vídeo, no global</td></tr>
+</table>
+<div class="caja lima"><div class="t">Tres funciones que no se pueden activar</div><p><strong>Shorts:</strong> el <code>CHECK</code> de duración rechaza cualquier cosa por debajo de 60 segundos. <strong>Pruebas A/B de portada o título:</strong> no existe tabla <code>variantes</code> ni columnas <code>titulo_b</code>. <strong>Vídeo vertical:</strong> no hay columna de relación de aspecto porque el reproductor solo acepta 16:9.</p></div>
+
+<h2>Tabla <code>comentarios</code></h2>
+<table>
+<tr><th>Columna</th><th>Tipo</th><th>Nota</th></tr>
+<tr><td>id</td><td>uuid</td><td>pk</td></tr>
+<tr><td>video_id</td><td>uuid</td><td>fk, <code>ON DELETE CASCADE</code></td></tr>
+<tr><td>autor_id</td><td>uuid</td><td>fk → usuarios</td></tr>
+<tr><td>texto</td><td>text</td><td><code>CHECK (char_length(texto) BETWEEN 1 AND 1200)</code></td></tr>
+<tr><td>oculto</td><td>bool</td><td>lo marca el dueño del vídeo, no una máquina</td></tr>
+<tr><td>creado_en</td><td>timestamptz</td><td>—</td></tr>
+</table>
+
+<h2>Consultas reales que usa la interfaz</h2>
+<h3>1 · Feed cronológico de las suscripciones</h3>
+<pre><code>select v.*
+from videos v
+join suscripciones s on s.canal_id = v.canal_id
+where s.usuario_id = $1
+  and v.estado = 'publico'
+  and v.publicado_en &gt; now() - interval '60 days'
+order by v.publicado_en desc
+limit 60;</code></pre>
+
+<h3>2 · Búsqueda con filtros</h3>
+<pre><code>select v.*, c.nombre as canal
+from videos v
+join canales c on c.id = v.canal_id
+where v.estado = 'publico'
+  and ($2 = '' or v.categoria_id = $2)
+  and ($3 = '' or to_tsvector('spanish', v.titulo || ' ' || v.descripcion) @@ plainto_tsquery('spanish', $3))
+  and ($4 = 0 or v.duracion between $4 and $5)
+order by v.publicado_en desc
+limit 40;</code></pre>
+<p>La búsqueda usa <code>tsvector</code> con configuración <code>spanish</code>, índice GIN, y no toca nada del comportamiento del usuario: no se guarda lo que buscas.</p>
+
+<h3>3 · «No me interesa»</h3>
+<pre><code>select v.* from videos v
+where v.estado = 'publico'
+  and not exists (
+    select 1 from descartes d
+    where d.video_id = v.id and d.usuario_id = $1
+  )
+order by v.publicado_en desc;</code></pre>
+
+<h2>Seguridad (RLS)</h2>
+<p>Todas las tablas tienen Row Level Security activado. Las reglas son cortas:</p>
+<ul>
+<li><code>videos</code>: lectura pública solo si <code>estado = 'publico'</code>; escritura solo del canal dueño.</li>
+<li><code>historial</code>, <code>guardados</code>, <code>me_gusta</code>, <code>descartes</code>, <code>suscripciones</code>: cada usuario ve y escribe solo sus filas (<code>auth.uid() = usuario_id</code>).</li>
+<li><code>comentarios</code>: lectura pública si el vídeo está público y los comentarios abiertos; el autor borra los suyos, el dueño del vídeo los oculta.</li>
+</ul>
+
+<h2>El esquema completo</h2>
+<p>Está en la descarga, en <code>bdd/esquema.sql</code>: tablas, índices, políticas RLS y dos funciones de ejemplo (una vista de «últimos de tus suscripciones» y un contador de vistas). Se pega entero en el SQL Editor de Supabase y funciona.</p>
+
+    </main>
+  </div>
+</div>
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script>window.PULSO_PREFIJO = "../";</script>
+<script src="../js/pulso.js"></script>
+<script>PULSO.pintarCabecera("");PULSO.pintarPie();PULSO.aplicarAjustes();</script>
+</body>
+</html>

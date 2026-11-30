@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API propia · Pulso</title>
+<meta name="description" content="Endpoints mínimos de Pulso: qué devuelve cada ruta y cómo se conecta el cliente estático.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" href="../medios/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo/pulso.css">
+<style>
+.doc-cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:34px 0 90px;align-items:start}
+.doc-menu{position:sticky;top:calc(var(--cabecera) + 24px)}
+.doc-menu .rotulo{margin-bottom:10px}
+.doc-menu a{display:block;padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--txt2);font-weight:600}
+.doc-menu a:hover{background:var(--sup2);color:var(--txt)}
+.doc-menu a[aria-current="page"]{background:var(--sup3);color:var(--txt)}
+.doc-main{max-width:74ch}
+.doc-main h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin-bottom:12px}
+.doc-main .entradilla{font-size:17px;color:var(--txt2);line-height:1.6;margin-bottom:30px}
+.doc-main h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.025em;padding-top:14px;border-top:1px solid var(--line)}
+.doc-main h2:first-of-type{border:0;padding-top:0}
+.doc-main h3{font-size:16px;margin:24px 0 8px}
+.doc-main p,.doc-main li{color:var(--txt2);font-size:14.5px;line-height:1.72}
+.doc-main li{margin-bottom:7px}
+.doc-main strong{color:var(--txt)}
+.doc-main code{font:600 12.5px/1.5 var(--mono);background:var(--sup2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--txt)}
+.doc-main pre{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:16px 0}
+.doc-main pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.7;color:var(--txt2);display:block;white-space:pre}
+.doc-main table{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0}
+.doc-main th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);padding:0 10px 9px;border-bottom:1px solid var(--line)}
+.doc-main td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt2);vertical-align:top}
+.doc-main td:first-child{color:var(--txt);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.doc-main .caja{background:var(--sup);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.doc-main .caja.lima{border-color:color-mix(in srgb,var(--lima) 32%,transparent);background:color-mix(in srgb,var(--lima) 6%,var(--sup))}
+.doc-main .caja p:last-child{margin-bottom:0}
+.doc-main .caja .t{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--lima);margin-bottom:6px}
+@media(max-width:880px){.doc-cuerpo{grid-template-columns:1fr;gap:18px}.doc-menu{position:static;display:flex;gap:6px;overflow-x:auto}.doc-menu a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+<div class="envuelto">
+  <div class="doc-cuerpo">
+    <nav class="doc-menu" aria-label="Documentación">
+      <div class="rotulo rotulo-seccion">Documentación</div>
+      <a href="como-funciona.html">Cómo funciona</a>
+      <a href="reglas.html">Reglas de la casa</a>
+      <a href="hostear-en-neocities.html">Hostear en Neocities</a>
+      <a href="base-de-datos.html">Base de datos</a>
+      <a href="api.html" aria-current="page">API propia</a>
+      <a href="../index.html" style="color:var(--txt3)">← Volver a Pulso</a>
+    </nav>
+    <main class="doc-main">
+
+<h1>API propia</h1>
+<p class="entradilla">Pulso funciona sin servidor propio: el cliente lee JSON estáticos. Cuando hace falta escribir (comentarios, suscripciones entre dispositivos, subidas), hay dos caminos: Supabase tal cual, o una API pequeña encima.</p>
+
+<h2>Modo estático (por defecto)</h2>
+<table>
+<tr><th>Recurso</th><th>Qué devuelve</th></tr>
+<tr><td>datos/categorias.json</td><td><code>{ "categorias": [{ slug, nombre, color, desc }] }</code></td></tr>
+<tr><td>datos/canales.json</td><td><code>{ "canales": [{ handle, nombre, avatar, banner, bio, suscritos, desde }] }</code></td></tr>
+<tr><td>datos/videos.json</td><td><code>{ "videos": [{ id, titulo, canal, categoria, duracion, fecha, reproducciones, miniatura, descripcion, etiquetas, estado }] }</code></td></tr>
+<tr><td>datos/comentarios.json</td><td><code>{ "comentarios": { "&lt;id-video&gt;": [{ autor, texto, fecha, meGusta }] } }</code></td></tr>
+</table>
+<p>No hay escritura: el sitio es de solo lectura. Las acciones del usuario (guardar, seguir, historial) se quedan en <code>localStorage</code>.</p>
+
+<h2>Modo Supabase</h2>
+<p>Supabase genera una API REST sobre las tablas. Con RLS bien puesto no hace falta escribir endpoints a mano. Las llamadas que usa el cliente:</p>
+<pre><code>GET  /rest/v1/videos?select=*,canales(nombre,avatar)&amp;estado=eq.publico&amp;order=publicado_en.desc&amp;limit=60
+GET  /rest/v1/videos?select=*&amp;or=(titulo.ilike.*madera*,descripcion.ilike.*madera*)
+GET  /rest/v1/suscripciones?select=canal_id&amp;usuario_id=eq.&lt;uuid&gt;
+POST /rest/v1/suscripciones        // seguir
+DEL  /rest/v1/suscripciones?canal_id=eq.&lt;uuid&gt;
+POST /rest/v1/comentarios          // comentar</code></pre>
+<p>El cliente añade dos cabeceras: <code>apikey</code> (la anon key, pública) y <code>Authorization: Bearer &lt;token de sesión&gt;</code>. Sin sesión, solo funcionan las lecturas públicas.</p>
+
+<h2>Si quieres una API propia</h2>
+<p>Un servidor mínimo (Node, Deno o Cloudflare Workers) con cinco rutas cubre todo. Contrato sugerido:</p>
+<table>
+<tr><th>Ruta</th><th>Método</th><th>Devuelve</th></tr>
+<tr><td>/api/videos</td><td>GET</td><td>lista paginada con <code>?cat=&amp;dur=&amp;q=&amp;orden=</code></td></tr>
+<tr><td>/api/videos/:id</td><td>GET</td><td>un vídeo con su canal</td></tr>
+<tr><td>/api/canales/:handle</td><td>GET</td><td>canal + sus últimos vídeos</td></tr>
+<tr><td>/api/comentarios/:videoId</td><td>GET · POST</td><td>comentarios del vídeo</td></tr>
+<tr><td>/api/subir</td><td>POST</td><td>URL firmada del almacén de vídeo</td></tr>
+</table>
+<div class="caja"><div class="t">Regla de la API</div><p>Ninguna ruta devuelve un orden distinto al que pide el cliente. No hay <code>/api/para-ti</code>, ni <code>/api/tendencias</code>, ni parámetros de personalización. Si una ruta necesitara saber quién eres para decidir qué enseñarte, no entra en este proyecto.</p></div>
+
+<h2>Vistas y contadores</h2>
+<p>Un «visto» se registra una vez por sesión y vídeo, con una función de Postgres que hace <code>insert … on conflict do nothing</code> y suma uno. No hay píxeles, ni cookies de terceros, ni identificadores de dispositivo en la URL.</p>
+<pre><code>create or replace function registrar_vista(p_video uuid, p_sesion uuid)
+returns void language sql security definer as $$
+  insert into vistas (video_id, sesion, visto_en)
+  values (p_video, p_sesion, now())
+  on conflict (video_id, sesion) do nothing;
+
+  update videos set reproducciones = reproducciones + 1
+  where id = p_video and not exists (
+    select 1 from vistas where video_id = p_video and sesion = p_sesion and visto_en &lt; now() - interval '1 second'
+  );
+$$;</code></pre>
+
+    </main>
+  </div>
+</div>
+<footer class="pie-sitio" id="pie"></footer>
+<div id="tostadas" aria-live="polite"></div>
+<script>window.PULSO_PREFIJO = "../";</script>
+<script src="../js/pulso.js"></script>
+<script>PULSO.pintarCabecera("");PULSO.pintarPie();PULSO.aplicarAjustes();</script>
+</body>
+</html>

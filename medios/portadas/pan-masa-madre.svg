@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+<defs>
+<linearGradient id="bg" x1="0.23" y1="0" x2="0.77" y2="1"><stop offset="0" stop-color="#0d1211"/><stop offset="0.6" stop-color="#141c19"/><stop offset="1" stop-color="#c9ff4a" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc94a"/><stop offset="1" stop-color="#c9ff4a"/></linearGradient>
+<pattern id="pp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect width="1280" height="720" fill="url(#pp)"/>
+<rect x="0" y="0" width="14" height="720" fill="url(#ac)"/>
+<g><path d="M700 180 Q 860 53 1020 180 T 1400 180" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2.5"/><path d="M700 238 Q 880 170 1020 238 T 1400 238" fill="none" stroke="#ffffff" stroke-opacity="0.23" stroke-width="2.5"/><path d="M700 296 Q 900 215 1020 296 T 1400 296" fill="none" stroke="#ffffff" stroke-opacity="0.19" stroke-width="2.5"/><path d="M700 354 Q 920 278 1020 354 T 1400 354" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2.5"/><path d="M700 412 Q 940 308 1020 412 T 1400 412" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2.5"/><path d="M700 470 Q 960 402 1020 470 T 1400 470" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2.5"/></g>
+<text x="85" y="473" font-family="Inter,Helvetica,Arial,sans-serif" font-size="104" font-weight="800" fill="#ffffff" opacity="0.92" letter-spacing="-5">AMASAR</text>
+<text x="74" y="650" font-family="Inter,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#ffc94a" letter-spacing="3" opacity="0.95">PULSO</text>
+</svg>
